@@ -1,0 +1,19 @@
+{
+  "name": "app-squad",
+  "displayName": "App Squad",
+  "version": "0.1.0",
+  "description": "Equipe de 5 agentes (negócio, UX, dados, dev, QA) que leva uma ideia de app até código testado, com artefatos em docs/ como contrato entre as etapas",
+  "author": {
+    "name": "Time app-squad"
+  },
+  "license": "MIT",
+  "keywords": [
+    "squad",
+    "prd",
+    "ux",
+    "dados",
+    "qa",
+    "pt-br"
+  ],
+  "repository": "https://github.com/Dani-Emiliano/Arquitetura_Agentica"
+}

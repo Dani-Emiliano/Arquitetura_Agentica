@@ -1,0 +1,6 @@
+agente,descrição,skills,referências,entrada,saída
+negocio-funcional,"Transforma a ideia em PRD com histórias, regras de negócio e critérios de aceite testáveis",metodo-negocio,"template-prd.md; guia-criterios-aceite.md","ideia do usuário; CLAUDE.md do projeto",docs/01-prd.md
+ux,"Fluxos, wireframes em texto/Mermaid, estados de tela, acessibilidade e microcopy",metodo-ux,"template-ux.md; checklist-acessibilidade.md",docs/01-prd.md,docs/02-ux.md
+analista-dados,"Modelo de dados, métricas, eventos de tracking, queries e dashboards",metodo-dados,"template-dados.md; guia-eventos.md",docs/01-prd.md,docs/03-dados.md
+dev-fullstack,"Implementa o código com commits pequenos e corrige os bugs do relatório de testes",metodo-dev,"template-dev-notes.md; guia-commits.md; guia-python.md (opcional)","docs/01-prd.md; docs/02-ux.md; docs/03-dados.md; docs/05-test-report.md (ciclos de correção)","código; docs/04-dev-notes.md"
+tester,"Plano de testes, testes automatizados e validação contra os critérios de aceite, com bugs numerados",metodo-qa,"template-test-report.md; guia-bugs.md; guia-python.md (opcional)","docs/01-prd.md; docs/02-ux.md; docs/03-dados.md; docs/04-dev-notes.md; código","testes; docs/05-test-report.md"

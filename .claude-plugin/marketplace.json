@@ -1,0 +1,14 @@
+{
+  "name": "app-squad-marketplace",
+  "description": "Marketplace local com o plugin app-squad",
+  "owner": {
+    "name": "Time app-squad"
+  },
+  "plugins": [
+    {
+      "name": "app-squad",
+      "source": "./plugins/app-squad",
+      "description": "Equipe de 5 agentes para o fluxo de desenvolvimento de apps: negócio, UX, dados, dev e QA"
+    }
+  ]
+}
