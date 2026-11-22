@@ -1,0 +1,28 @@
+name: Video-orquestrador
+plataforma: Microsoft Foundry
+registro:
+  ultima_versao_observada: '1'
+  ultima_versao_validada: null
+  escopo_confirmado: versão 1 ativa e primeira chamada concluída com status Ok no rastreamento
+  estado_atual: fluxo_integrado_bloqueado_por_http_400_no_roteirista
+  origem_da_definicao: script usado para a implantação e saída do PowerShell
+  fonte: ../../criar-orquestrador-foundry.ps1
+  versao_liberada_producao: null
+definition:
+  kind: hosted
+  cpu: '1'
+  memory: 2Gi
+  code_configuration:
+    runtime: python_3_13
+    entry_point:
+    - python
+    - main.py
+    dependency_resolution: remote_build
+  protocol_versions:
+  - protocol: responses
+    version: 2.0.0
+  environment_variables:
+    VIDEO_VERSAO_ROTEIRISTA: '2'
+    VIDEO_VERSAO_DIRETOR: '5'
+    VIDEO_VERSAO_REVISOR: '5'
+    PYTHONNOUSERSITE: '1'

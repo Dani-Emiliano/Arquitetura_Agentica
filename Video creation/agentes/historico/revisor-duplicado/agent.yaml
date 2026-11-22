@@ -1,0 +1,11 @@
+name: video-revisor
+plataforma: Microsoft Foundry
+registro:
+  ultima_versao_observada: '1'
+  ultima_versao_validada: null
+  estado_atual: duplicado_fora_do_fluxo
+  origem_da_definicao: resultado do POST no PowerShell
+  definicao_parcial: true
+definition:
+  model: gpt-6.2-sol
+  reasoning: null

@@ -2,6 +2,8 @@
 
 O fluxo parte de um briefing e produz um vídeo corporativo revisável. O projeto existente no Microsoft Foundry recebe três agentes de texto. Daniela aciona o **Produtor Remotion** no GitHub Copilot para montar e revisar a prévia. O piloto começa integralmente no Azure e avalia o GCP se a geração de mídia no Azure ficar aquém do necessário.
 
+Consulte o [registro dos agentes e das versões validadas](agentes/README.md).
+
 ## Configuração no Foundry
 
 Use o projeto que você já criou. Na página inicial, confira se existe uma implantação de modelo de texto e anote o **nome da implantação**. Use `gpt-5-mini` para o piloto se estiver disponível. Os três agentes podem compartilhar a mesma implantação. [Guia de criação de agentes](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
