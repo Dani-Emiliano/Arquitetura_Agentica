@@ -1,0 +1,82 @@
+{
+  "status": "plano_proposto",
+  "versao_roteiro": "roteiro-v1",
+  "idioma": "pt-BR",
+  "formato": "16:9",
+  "duracao_total_segundos": 30,
+  "continuidade": {
+    "grupo": "sala_reuniao_01",
+    "referencia_visual": "sala-ref-01.png",
+    "status_referencia": "pendente",
+    "elementos_fixos": "Sala de reunião com mesa retangular de madeira clara, cadeiras de tecido cinza, tela preta na parede ao fundo e janela à esquerda. A luz natural entra pela janela. O colaborador usa camisa azul lisa nas três tomadas."
+  },
+  "plano_midia": [
+    {
+      "id_cena": "cena_01",
+      "inicio_segundos": 0,
+      "duracao_segundos": 7,
+      "tipo_midia": "apresentador",
+      "descricao_visual": "Apresentador predefinido em enquadramento médio, falando para a câmera em um escritório, com tom acolhedor de onboarding.",
+      "texto_na_tela": "Reserve sua sala com atenção",
+      "recursos": ["Azure Speech Avatar", "Avatar predefinido", "Voz em português do Brasil"],
+      "audio": {
+        "origem": "voz do avatar",
+        "narracao": "Antes de reservar uma sala de reunião, verifique primeiro a disponibilidade no calendário."
+      },
+      "pendencias": ["Selecionar avatar e voz disponíveis no recurso Azure.", "Conferir se a fala cabe em 7 segundos com pronúncia natural."]
+    },
+    {
+      "id_cena": "cena_02",
+      "inicio_segundos": 7,
+      "duracao_segundos": 7,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_reuniao_01",
+      "referencia_visual": "sala-ref-01.png",
+      "descricao_visual": "Plano aberto de apoio. A câmera acompanha o colaborador entrando na sala e estabelece o espaço para as tomadas seguintes.",
+      "prompt": "Realistic corporate onboarding B-roll, widescreen. Follow an employee in a plain blue shirt through the meeting-room doorway, then settle into a wide view. Match the reference room exactly: light wood rectangular table, gray fabric chairs, black wall-mounted screen at the far end, and soft daylight from the window on the left. Smooth eye-level motion, natural lighting. Keep the lower third clear for a title added in post-production.",
+      "texto_na_tela": "1. Acesse o calendário",
+      "recursos": ["Imagem de referência da sala", "Clipe realista a testar com Wan2.2 no Azure", "Título no Remotion"],
+      "audio": {
+        "origem": "locução em português do Brasil",
+        "narracao": "Abra o calendário da empresa e localize a sala e o horário desejados."
+      },
+      "pendencias": ["Obter e aprovar a imagem de referência da sala.", "Gerar ou selecionar clipe com enquadramento da entrada."]
+    },
+    {
+      "id_cena": "cena_03",
+      "inicio_segundos": 14,
+      "duracao_segundos": 8,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_reuniao_01",
+      "referencia_visual": "sala-ref-01.png",
+      "descricao_visual": "Enquadramento mais próximo, por cima do ombro do colaborador, consultando o calendário no computador dentro da mesma sala.",
+      "prompt": "Realistic over-the-shoulder corporate B-roll in the same reference meeting room. The employee in the same plain blue shirt sits at the light wood rectangular table and checks a time slot on a laptop. Preserve the gray chairs, black wall-mounted screen and soft daylight from the left. Keep the laptop display simple and unbranded so a generic calendar overlay can be added in post-production.",
+      "texto_na_tela": "2. Confira a disponibilidade",
+      "recursos": ["Mesma imagem de referência da sala", "Clipe realista a testar com Wan2.2 no Azure", "Interface genérica de calendário no Remotion"],
+      "audio": {
+        "origem": "mesma voz de locução da cena 02",
+        "narracao": "Se o horário estiver livre, confirme a reserva."
+      },
+      "pendencias": ["Comparar enquadramento, móveis e iluminação com a cena 02.", "Montar a indicação de horário disponível no Remotion."]
+    },
+    {
+      "id_cena": "cena_04",
+      "inicio_segundos": 22,
+      "duracao_segundos": 8,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_reuniao_01",
+      "referencia_visual": "sala-ref-01.png",
+      "descricao_visual": "O colaborador confirma a reserva no computador. A cena termina com o ambiente pronto para a reunião e o texto de encerramento em destaque.",
+      "prompt": "Realistic corporate onboarding B-roll in the same reference meeting room. Show the employee in the same plain blue shirt clicking to confirm a reservation on the laptop. Settle into a stable view of the room ready for a meeting. Match the same light wood rectangular table, gray chairs, black wall-mounted screen and soft daylight from the left. Leave space for a readable end title added in post-production.",
+      "texto_na_tela": "Consulte a disponibilidade no calendário antes de reservar",
+      "recursos": ["Mesma imagem de referência da sala", "Clipe realista a testar com Wan2.2 no Azure", "Confirmação genérica e título final no Remotion"],
+      "audio": {
+        "origem": "mesma voz de locução da cena 02",
+        "narracao": "Assim, você evita conflitos de agenda e garante o espaço para sua reunião."
+      },
+      "pendencias": ["Conferir a continuidade com as cenas 02 e 03.", "Revisar o tempo de leitura do texto final na prévia."]
+    }
+  ],
+  "montagem": "Usar o áudio do avatar na cena 01 e uma voz consistente nas cenas 02 a 04. Acrescentar títulos, legendas e a interface de calendário no Remotion. Ajustar cortes e, se necessário, completar cenas com um quadro estável para respeitar as durações do roteiro.",
+  "pendencias": ["Validar região, acesso e cota dos serviços de mídia no Azure.", "Gerar os recursos e conferir fala, sincronização, legibilidade e continuidade na prévia de 30 segundos."]
+}

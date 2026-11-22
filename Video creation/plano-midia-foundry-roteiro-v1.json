@@ -1,0 +1,135 @@
+{
+  "status": "plano_proposto",
+  "referencia_roteiro_aprovado": "roteiro-v1",
+  "formato": "16:9",
+  "idioma": "pt-BR",
+  "duracao_total_segundos": 30,
+  "plano_midia": [
+    {
+      "id_cena": "cena_01",
+      "duracao_segundos": 7,
+      "tipo_midia": "apresentador",
+      "descricao_visual": "Apresentador em plano médio, olhando para a câmera, com fundo de escritório. Reservar espaço no enquadramento para o texto na tela e as legendas.",
+      "recursos": {
+        "geracao_video": "Azure Speech Avatar",
+        "fundo": "Escritório corporativo",
+        "texto_na_tela": "Reserve sua sala com atenção",
+        "montagem_remotion": {
+          "inserir_texto_na_tela": true,
+          "inserir_legendas": true
+        }
+      },
+      "audio": {
+        "tipo": "fala_do_apresentador",
+        "idioma": "pt-BR",
+        "fala": "Antes de reservar uma sala de reunião, verifique primeiro a disponibilidade no calendário.",
+        "direcao": "Usar voz em português do Brasil com sincronização labial. Validar a leitura integral dentro dos 7 segundos, sem alterar a fala."
+      },
+      "pendencias": [
+        "Selecionar o avatar, a voz em português do Brasil e o fundo de escritório.",
+        "Gerar o vídeo com a fala aprovada e validar a duração.",
+        "Inserir o texto aprovado e sincronizar as legendas no Remotion."
+      ]
+    },
+    {
+      "id_cena": "cena_02",
+      "duracao_segundos": 7,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_01",
+      "preservar_continuidade": "Estabelecer a sala conforme a imagem de referência a aprovar. Manter nas cenas 03 e 04 a posição da porta, das janelas, da mesa, das cadeiras e da tela, os acabamentos e a direção da luz natural. Preservar a aparência e o figurino do colaborador.",
+      "descricao_visual": "A câmera acompanha um colaborador pelo escritório até a entrada da sala de reunião e revela a mesa, as cadeiras e a tela sob luz natural.",
+      "recursos": {
+        "referencia_visual_aprovada": null,
+        "imagem_referencia": {
+          "status": "pendente",
+          "escopo": "Imagem da sala compartilhada pelas cenas do grupo sala_01"
+        },
+        "prompt": "Create a photorealistic 7-second corporate video in 16:9. Use the approved room reference once available to establish the meeting room for continuity group sala_01. In a smooth tracking shot, follow an employee through an office corridor to the meeting room entrance, then reveal the meeting table, chairs, and presentation display in soft natural window light. Establish the room layout, furniture finishes, daylight direction, and the employee's appearance and wardrobe for the following shots. Keep the movement natural and leave clear space for graphics in post-production. No titles, captions, logos, or spoken dialogue.",
+        "texto_na_tela": "1. Acesse o calendário",
+        "montagem_remotion": {
+          "inserir_texto_na_tela": true,
+          "inserir_legendas": true
+        }
+      },
+      "audio": {
+        "tipo": "locucao_em_off",
+        "idioma": "pt-BR",
+        "fala": "Abra o calendário da empresa e localize a sala e o horário desejados.",
+        "direcao": "Manter a locução em primeiro plano. Usar ambiência discreta de escritório, sem conversas inteligíveis."
+      },
+      "pendencias": [
+        "Produzir e aprovar a imagem de referência da sala_01 antes da geração dos clipes.",
+        "Definir a aparência e o figurino do colaborador para as três cenas.",
+        "Gerar o clipe, produzir a locução e validar o encaixe em 7 segundos.",
+        "Inserir o texto aprovado e sincronizar as legendas no Remotion."
+      ]
+    },
+    {
+      "id_cena": "cena_03",
+      "duracao_segundos": 8,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_01",
+      "preservar_continuidade": "Manter móveis, disposição, acabamentos e direção da luz natural da cena_02, assim como a aparência e o figurino do colaborador. Fixar o modelo e a posição do computador para a cena_04.",
+      "descricao_visual": "Tomada mais próxima, por cima do ombro do colaborador, enquanto ele consulta o calendário no computador. Manter elementos reconhecíveis da sala no enquadramento.",
+      "recursos": {
+        "referencia_visual_aprovada": null,
+        "imagem_referencia": {
+          "status": "pendente",
+          "escopo": "Mesma imagem de referência da sala_01 prevista para a cena_02"
+        },
+        "prompt": "Create a photorealistic 8-second corporate video in 16:9. Match the meeting room and employee established in scene 02, using the same approved room reference once available. Preserve the table, chairs, presentation display, door and window positions, furniture finishes, natural daylight direction, and employee wardrobe. Use a closer over-the-shoulder shot as the employee checks a company calendar on a laptop at the meeting table. Show a recognizable calendar grid and an available time slot through simple visual cues, without readable labels or personal data. Establish the laptop position and calendar layout for the next shot. No titles, captions, logos, or spoken dialogue.",
+        "texto_na_tela": "2. Confira a disponibilidade",
+        "montagem_remotion": {
+          "inserir_texto_na_tela": true,
+          "inserir_legendas": true
+        }
+      },
+      "audio": {
+        "tipo": "locucao_em_off",
+        "idioma": "pt-BR",
+        "fala": "Se o horário estiver livre, confirme a reserva.",
+        "direcao": "Usar a mesma voz da cena_02, com ambiência baixa de sala. Sustentar a ação visual após a fala até completar os 8 segundos."
+      },
+      "pendencias": [
+        "Aguardar a aprovação da imagem de referência da sala_01.",
+        "Gerar o clipe e conferir a continuidade com a cena_02.",
+        "Produzir a locução e ajustar seu sincronismo com a consulta ao calendário.",
+        "Inserir o texto aprovado e sincronizar as legendas no Remotion."
+      ]
+    },
+    {
+      "id_cena": "cena_04",
+      "duracao_segundos": 8,
+      "tipo_midia": "clipe_realista",
+      "grupo_continuidade": "sala_01",
+      "preservar_continuidade": "Manter a sala, os móveis, a disposição e a luz natural das cenas anteriores. Na confirmação, usar o mesmo colaborador, figurino, computador e calendário da cena_03.",
+      "descricao_visual": "Mostrar a confirmação da reserva no computador e cortar para um plano geral da mesma sala, organizada e pronta para uso. Sustentar o plano final com espaço livre para o texto em destaque.",
+      "recursos": {
+        "referencia_visual_aprovada": null,
+        "imagem_referencia": {
+          "status": "pendente",
+          "escopo": "Mesma imagem de referência da sala_01 prevista para a cena_02"
+        },
+        "prompt": "Create a photorealistic 8-second corporate video in 16:9. Use the same approved room reference once available and match the room, employee, wardrobe, laptop, and calendar layout from scene 03. Begin with an over-the-shoulder view of the employee confirming the selected booking on the laptop. Show success with a simple checkmark and a filled calendar slot, without readable text or personal data. Cut to a steady wide shot of the same meeting room, tidy and ready for use, preserving the furniture layout, finishes, and natural daylight direction. Hold the final view with uncluttered space for the closing message and captions to be added in post-production. No titles, captions, logos, or spoken dialogue.",
+        "texto_na_tela": "Consulte a disponibilidade no calendário antes de reservar",
+        "montagem_remotion": {
+          "inserir_texto_na_tela": true,
+          "inserir_legendas": true,
+          "direcao": "Destacar o texto aprovado no plano final, com contraste e área próprios, sem sobreposição com as legendas."
+        }
+      },
+      "audio": {
+        "tipo": "locucao_em_off",
+        "idioma": "pt-BR",
+        "fala": "Assim, você evita conflitos de agenda e garante o espaço para sua reunião.",
+        "direcao": "Manter a mesma voz das cenas 02 e 03. Sincronizar o início da fala com a confirmação da reserva e preservar a clareza da locução no encerramento."
+      },
+      "pendencias": [
+        "Aguardar a aprovação da imagem de referência da sala_01.",
+        "Gerar o clipe e conferir a continuidade da sala, do colaborador e da interface do calendário.",
+        "Produzir a locução e validar o encaixe em 8 segundos.",
+        "Inserir o texto final e as legendas no Remotion e conferir a legibilidade no tempo disponível."
+      ]
+    }
+  ]
+}
