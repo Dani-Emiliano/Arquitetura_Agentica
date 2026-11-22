@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia do fluxo de vídeo | VS Code e Foundry</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6fa; color: #182436; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #14253b; color: white; padding: 2.5rem 1rem; }
+    .container, main { max-width: 54rem; margin: auto; }
+    main { padding: 0 1rem 2.5rem; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); line-height: 1.15; margin: .25rem 0 1rem; }
+    h2, h3 { line-height: 1.3; }
+    h2 { margin-top: 0; }
+    header p { margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 1rem 0; }
+    a { color: #085685; }
+    a:focus-visible { outline: 2px solid #085685; outline-offset: 3px; }
+    section { padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1rem; background: white; border: 1px solid #d6e1ed; border-radius: .75rem; }
+    li + li { margin-top: .45rem; }
+    pre, blockquote { margin: 1rem 0; padding: .85rem 1rem; background: #edf3fa; border-radius: .35rem; }
+    pre { overflow-x: auto; }
+    .aviso { padding: .75rem 1rem; background: #fff3d9; border-left: .25rem solid #926000; }
+    @media print {
+      body, header { background: white; color: black; }
+      nav { display: none; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p>Projeto de vídeos · Guia do piloto</p>
+      <h1>Do briefing ao plano de mídia aprovado</h1>
+      <p>Converse com um único Orquestrador no VS Code. Ele coordena os especialistas e traz as decisões para você.</p>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Etapas do guia">
+      <a href="#vscode">1. VS Code</a>
+      <a href="#python">2. Testes em Python</a>
+      <a href="#foundry">3. Foundry</a>
+      <a href="#producao">4. Prévia e produção</a>
+    </nav>
+
+    <section id="vscode">
+      <h2>1. Converse com o Orquestrador no VS Code</h2>
+      <p>Abra <strong>Arquivo → Abrir Pasta</strong> e escolha <strong>Video creation</strong>. No Copilot Chat, inicie uma nova conversa e selecione <strong>Vídeo — Orquestrador</strong>. Se ele não aparecer, confirme a pasta aberta, execute <strong>Developer: Reload Window</strong> e abra um novo chat.</p>
+      <h3>Comece com uma frase</h3>
+      <blockquote>Quero criar um vídeo novo.</blockquote>
+      <p>O Orquestrador começa pela descoberta: “Sobre o que é o vídeo e o que você quer que as pessoas façam ou entendam depois de assistir?”. Se você já souber o tema, o público ou outros detalhes, pode incluir tudo de uma vez. Ele aproveita o que você informou e pergunta só o que falta, uma decisão por vez.</p>
+      <p>Antes de gerar o roteiro, ele resume o briefing para você confirmar ou corrigir. Responda no mesmo chat, por exemplo: “É isso, pode preparar o roteiro”. Não é preciso preencher um formulário.</p>
+      <h3>Revise e aprove o roteiro</h3>
+      <p>O Orquestrador apresenta o roteiro cena por cena: o que se vê, o que se ouve e o texto na tela. Você pode pedir “Deixe a abertura mais direta” ou aprovar com “Pode seguir com esse roteiro”. O plano de mídia só começa depois do aceite.</p>
+      <h3>Decida sobre o plano de mídia</h3>
+      <p>O Orquestrador conversa com o Diretor e o Revisor nos bastidores. Ele volta com a proposta, as pendências e as decisões que precisam de você. Se pedir uma escolha sobre a abertura, por exemplo, você pode responder “Prefiro uma pessoa apresentando, sem avatar”. Confira a proposta revista e, quando estiver de acordo, diga “Aprovo esse plano”.</p>
+      <p class="aviso">Fique no mesmo chat do Orquestrador. Não é preciso trocar de agente, copiar JSON ou digitar comandos. As etapas técnicas abaixo são separadas dessa experiência.</p>
+    </section>
+
+    <section id="python">
+      <h2>2. Testes automatizados em Python</h2>
+      <p>No terminal do VS Code, na pasta <strong>Video creation</strong>, use Python 3.10 ou superior:</p>
+      <pre><code>python -m unittest discover -s tests -v</code></pre>
+      <p>Os dois testes devem passar sem Azure CLI, credenciais ou conexão com o Foundry. Eles usam a <a href="plano-midia-foundry-roteiro-v1.json">saída salva do Diretor v5</a> para verificar o encaminhamento ao Revisor, o bloqueio de aprovação com correções ou dados pendentes e o aceite apenas da versão vigente após o ajuste.</p>
+    </section>
+
+    <section id="foundry">
+      <h2>3. Teste integrado no Foundry</h2>
+      <p class="aviso"><strong>Esta etapa modifica o Azure.</strong> O script cria uma versão de <code>Video-orquestrador</code>. Ele usa um endpoint fixo para <code>geracao-de-video</code>: confirme no script que é o projeto de teste autorizado. Se o destino for outro, não execute até ajustar e conferir o endpoint.</p>
+      <ol>
+        <li>Confirme acesso ao projeto pelo Azure CLI e confira os agentes de referência: <code>video-roteirista:2</code>, <code>Video-diretor:5</code> e <code>Video-revisor:5</code>. Não substitua o Diretor pela v9 só por ser mais recente; a entrega ao Revisor precisa ser validada para a versão escolhida.</li>
+        <li>No PowerShell, mantenha a pasta <code>orquestrador</code> ao lado do <a href="criar-orquestrador-foundry.ps1">script de publicação</a>. Depois de confirmar a autorização e o destino, autentique-se e execute:</li>
+      </ol>
+      <pre><code>az login
+.\criar-orquestrador-foundry.ps1</code></pre>
+      <ol start="3">
+        <li>Aguarde a versão ficar ativa. Abra um novo chat no Playground dessa versão e envie o briefing confirmado no VS Code. A entrevista em linguagem de negócio descrita acima é do perfil do Copilot; o agente hospedado tem um fluxo separado.</li>
+        <li>Revise a proposta e envie <code>APROVAR ROTEIRO roteiro-v1</code>, ou use a versão exibida. O Diretor deve devolver o plano ao orquestrador, que o valida e o encaminha ao Revisor no mesmo chat.</li>
+        <li>Envie <code>VER PLANO</code> para inspecionar o JSON. Se o Revisor apontar correções, não aprove: use, por exemplo, <code>AJUSTAR PLANO Especifique como validar a voz do apresentador</code> e confirme que um novo parecer acompanha a nova versão.</li>
+        <li>Quando o parecer estiver pronto para revisão humana e não houver dados pendentes, envie <code>APROVAR PLANO plano-vN</code>, substituindo <code>plano-vN</code> pela versão exibida. Verifique que uma versão anterior não pode ser aprovada.</li>
+      </ol>
+      <p><strong>Se uma etapa falhar:</strong> se o Diretor ficar pendente, use <code>TENTAR NOVAMENTE</code> depois de corrigir a causa. Se o Roteirista retornar HTTP 400, registre o código e a versão e consulte o <a href="agentes/roteirista/README.md">histórico do Roteirista</a>. Se o chat ficar em branco, confira o rastreamento e confirme que a API devolveu um JSON utilizável ao orquestrador; o rastreamento sozinho não comprova que o Revisor recebeu o plano.</p>
+    </section>
+
+    <section id="producao">
+      <h2>4. Prévia e produção</h2>
+      <p>Com o plano aceito, gere ou reúna os recursos e entregue o roteiro aprovado e o plano ao <a href="agentes/produtor-remotion/README.md">Produtor Remotion</a>. Confira na prévia a duração, a continuidade, o áudio, a sincronização e as legendas. Só exporte o MP4 final depois do aceite explícito da prévia vigente.</p>
+      <p><a href="README.md">README do projeto</a> · <a href="projeto-videos.md">Documentação técnica</a> · <a href="agentes/README.md">Registro dos agentes</a></p>
+    </section>
+  </main>
+</body>
+</html>

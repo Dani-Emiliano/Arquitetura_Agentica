@@ -18,6 +18,10 @@ ideia → negocio-funcional → ┬ ux ────────────┬�
 
 O índice completo (agente, skills, referências, entrada, saída) está em `plugins/app-squad/registry.csv`.
 
+## Projeto de vídeos
+
+O projeto em [`Video creation`](./Video%20creation/README.md) é independente do plugin `app-squad`. No Copilot Chat, converse apenas com o Orquestrador de vídeo: ele coordena três especialistas e traz as dúvidas e aprovações. O projeto também inclui um orquestrador Python separado para o Microsoft Foundry. Consulte o [passo a passo em HTML](./Video%20creation/guia-fluxo-video.html).
+
 ## Instalar pelo GitHub
 
 ```bash
