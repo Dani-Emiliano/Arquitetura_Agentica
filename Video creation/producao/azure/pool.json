@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "batchAccount": { "type": "string" },
+    "poolName": { "type": "string", "defaultValue": "blender-cpu" },
+    "workerIdentity": { "type": "string" }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Batch/batchAccounts/pools",
+      "apiVersion": "2025-06-01",
+      "name": "[format('{0}/{1}', parameters('batchAccount'), parameters('poolName'))]",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('workerIdentity')]": {}
+        }
+      },
+      "properties": {
+        "vmSize": "Standard_D2s_v3",
+        "taskSlotsPerNode": 1,
+        "deploymentConfiguration": {
+          "virtualMachineConfiguration": {
+            "imageReference": {
+              "publisher": "canonical",
+              "offer": "0001-com-ubuntu-server-jammy",
+              "sku": "22_04-lts-gen2",
+              "version": "latest"
+            },
+            "nodeAgentSkuId": "batch.node.ubuntu 22.04"
+          }
+        },
+        "scaleSettings": {
+          "fixedScale": { "targetDedicatedNodes": 0, "targetLowPriorityNodes": 0 }
+        },
+        "startTask": {
+          "commandLine": "/bin/bash -c 'set -euo pipefail; apt-get update -qq; apt-get install -y -qq ca-certificates curl xz-utils libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 libsm6 libgl1 libglib2.0-0; archive=$(mktemp); trap \"rm -f $archive\" EXIT; curl --fail --silent --show-error --location --retry 3 --max-time 600 https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz -o \"$archive\"; echo \"dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  $archive\" | sha256sum -c -; install -d /opt/blender; tar -xJf \"$archive\" --strip-components=1 -C /opt/blender; /opt/blender/blender --version'",
+          "userIdentity": { "autoUser": { "scope": "pool", "elevationLevel": "admin" } },
+          "waitForSuccess": true,
+          "maxTaskRetryCount": 1
+        }
+      }
+    }
+  ]
+}
